@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IOPnStaking Demo — Staking Dashboard UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-950 to-black text-white min-h-screen p-6">
+  <div class="max-w-md mx-auto pt-10">
+    <div class="flex justify-between items-center mb-10">
+      <h1 class="text-4xl font-bold">IOPnStaking</h1>
+      <span class="text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded-full px-3 py-1">DEMO UI</span>
+    </div>
+
+    <h2 class="text-3xl font-bold text-center mb-2">Staking Dashboard</h2>
+    <p class="text-center text-slate-300 mb-8">Interface simulation — not a real staking transaction</p>
+
+    <div class="grid grid-cols-2 gap-4 mb-6">
+      <div class="bg-white/10 rounded-2xl p-5 text-center">
+        <p class="text-xs text-slate-300">Demo APY</p>
+        <p class="text-2xl font-bold text-emerald-300">12.5%</p>
+      </div>
+      <div class="bg-white/10 rounded-2xl p-5 text-center">
+        <p class="text-xs text-slate-300">Lock period</p>
+        <p class="text-2xl font-bold">30 days</p>
+      </div>
+    </div>
+
+    <div class="bg-white/10 rounded-3xl p-8">
+      <label class="text-sm text-slate-300" for="stakeAmount">Amount to stake</label>
+      <div class="bg-black/50 rounded-2xl p-6 mt-2 flex items-center justify-between gap-4">
+        <input id="stakeAmount" type="number" min="0" value="1000"
+               class="bg-transparent text-3xl w-full outline-none" aria-label="Amount of IOPN to stake">
+        <span class="font-bold text-xl">IOPN</span>
+      </div>
+
+      <div class="flex justify-between text-sm mt-6">
+        <span class="text-slate-300">Estimated reward (30 days)</span>
+        <span id="reward" class="font-semibold text-emerald-300">—</span>
+      </div>
+      <div class="flex justify-between text-sm mt-2">
+        <span class="text-slate-300">Estimated total</span>
+        <span id="total" class="font-semibold">—</span>
+      </div>
+
+      <button id="stakeBtn"
+              class="w-full mt-8 py-5 bg-gradient-to-r from-emerald-600 to-teal-600 rounded-3xl text-xl font-bold">
+        Simulate Stake
+      </button>
+      <p id="result" class="text-center text-sm text-emerald-300 mt-4" role="status"></p>
+    </div>
+
+    <p class="text-center text-xs text-slate-400 mt-8">
+      Learning project: not connected to any wallet or network, and it does not move funds.
+      APY shown is a demo figure, not a real yield.
+    </p>
+  </div>
+
+  <script>
+    const APY = 0.125;
+    const DAYS = 30;
+    const stakeAmount = document.getElementById('stakeAmount');
+    const rewardEl = document.getElementById('reward');
+    const totalEl = document.getElementById('total');
+    const result = document.getElementById('result');
+
+    function fmt(n) {
+      return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+
+    function update() {
+      const value = parseFloat(stakeAmount.value) || 0;
+      const reward = value * APY * DAYS / 365;
+      rewardEl.textContent = fmt(reward) + ' IOPN';
+      totalEl.textContent = fmt(value + reward) + ' IOPN';
+      result.textContent = '';
+    }
+
+    stakeAmount.addEventListener('input', update);
+    document.getElementById('stakeBtn').addEventListener('click', () => {
+      const value = parseFloat(stakeAmount.value) || 0;
+      result.textContent = value > 0
+        ? `Simulation: stake ${fmt(value)} IOPN for ${DAYS} days → est. ${rewardEl.textContent} reward (demo, no transaction)`
+        : 'Enter an amount first to simulate.';
+    });
+    update();
+  </script>
+</body>
+</html>
